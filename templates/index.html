@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>UTS Cloud - Matilde</title>
+    <style>
+        body { background-color: #fce4ec; font-family: sans-serif; color: #4a148c; padding: 50px; }
+        .container { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        button { background-color: #f06292; color: white; border: none; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Laporan Inventaris Cloud</h1>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="text" name="description" placeholder="Deskripsi laporan" required>
+            <input type="file" name="file" required>
+            <button type="submit">Upload ke S3 & Simpan ke RDS</button>
+        </form>
+        <hr>
+        <h3>Daftar Laporan:</h3>
+        <ul>
+            {% for r in reports %}
+            <li>{{ r.description }} - <a href="{{ r.image_url }}" target="_blank">Lihat Foto</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
